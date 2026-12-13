@@ -1,0 +1,48 @@
+key,value,as_shown,source
+customers_total,19000.0,"19,000",customers.csv
+customers_ever_churned,3506.0,"3,506",customers.csv
+lifetime_churn_pct,18.45263157894737,18.5%,"Phase 2, Chart 1"
+churn_latest_pct,1.262111167771545,1.26%,"Phase 3, KPI 1"
+churn_ttm_pct,0.6727506727506728,0.67%,"Phase 3, KPI 1"
+churn_two_years_ago_pct,0.31239388794567063,0.31%,"Phase 3, KPI 1"
+churn_multiple_2y,4.040127596833913,4 times,"Phase 3, KPI 1"
+churn_target_pct,2.1,2.1%,Project brief
+mrr_now_inr,14971268.0,Rs.1.50 crore,"Phase 3, KPI 6"
+mrr_held_by_churned_inr,299425.0,Rs.3.0 lakh,Power BI customer table (data note)
+mrr_held_by_churned_pct,1.9999975953940576,2%,Power BI customer table (data note)
+rev_lost_ttm_month_inr,864060.0,Rs.8.64 lakh,"Phase 3, KPI 5"
+rev_lost_ttm_pct_mrr,5.771455029727609,5.8%,"Phase 3, KPI 5"
+rev_lost_ttm_year_inr,10368720.0,Rs.1.04 crore,"Phase 3, KPI 5"
+scenario_10pct_cut_inr,1036872.0,Rs.10 lakh,Illustrative: 10% of annual revenue lost
+premium_share_of_loss_pct,48.78920445339444,49%,"Phase 3, KPI 5"
+enterprise_share_subs_pct,7.845564397288535,8%,"Phase 3, KPI 3"
+enterprise_share_mrr_pct,33.553076466201794,34%,"Phase 3, KPI 3"
+churn_monthly_plan_pct,22.539250125457023,22.5%,"Phase 2, Chart 2"
+churn_annual_plan_pct,7.166897644030885,7.2%,"Phase 2, Chart 2"
+monthly_vs_annual_ratio,3.1449102868420833,3.1 times,"Phase 2, Chart 2"
+active_monthly_plan_customers,10805.0,"10,805",Power BI customer table
+active_monthly_plan_share_pct,69.73667226022977,70%,Power BI customer table
+churners_first_year_pct,37.56417569880205,38%,"Phase 2, Chart 3"
+cohort_12m_old_pct,98.83749999999999,99%,"Phase 3, cohort analysis"
+cohort_12m_new_pct,76.825,77%,"Phase 3, cohort analysis"
+churn_no_unresolved_pct,15.113583681038477,15%,"Phase 2, Chart 4"
+churn_3plus_unresolved_pct,48.322147651006716,48%,"Phase 2, Chart 4"
+fcr_pct,40.412829469672914,40%,"Phase 3, KPI 7"
+fcr_target_pct,78.0,78%,Project brief
+open_ticket_share_pct,42.44522070498571,42%,"Phase 3, KPI 8"
+avg_resolution_hours,16.044465901566983,16 hours,"Phase 3, KPI 8"
+complaints_unresolved_pct,44.307766521948864,44%,"Phase 1, quality report"
+renewal_postpaid_fibre_pct,78.66736897550697,79%,"Phase 3, KPI 9"
+renewal_target_pct,88.0,88%,Project brief
+churn_dropped_low_pct,14.300411522633743,14%,"Phase 2, Chart 9"
+churn_dropped_high_pct,28.160919540229884,28%,"Phase 2, Chart 9"
+campaign_contacted,6475.0,"6,475","Phase 2, Chart 10"
+campaign_accepted_retained_pct,86.82092555331991,87%,"Phase 2, Chart 10"
+campaign_noresponse_retained_pct,78.0940594059406,78%,"Phase 2, Chart 10"
+campaign_declined_retained_pct,79.16888652104423,79%,"Phase 2, Chart 10"
+high_risk_customers,1272.0,"1,272",Risk scorecard (section 2)
+high_risk_share_active_pct,8.209629534013166,8%,Risk scorecard (section 2)
+high_risk_mrr_inr,725543.0,Rs.7.3 lakh,Risk scorecard (section 2)
+high_risk_mrr_pct,4.945138794083333,5%,Risk scorecard (section 2)
+high_band_churn_pct,38.40193704600484,38%,Risk scorecard (section 2)
+low_band_churn_pct,8.63395225464191,9%,Risk scorecard (section 2)
