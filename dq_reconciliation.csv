@@ -1,0 +1,21 @@
+table,issue_type,logged,found,difference,difference_pct,status
+customers,missing_email,760,745,-15,-2.0,Close (within 3%)
+customers,missing_address,380,380,0,0.0,Exact match
+customers,missing_income,950,954,4,0.4,Close (within 3%)
+customers,invalid_phone,228,228,0,0.0,Exact match
+customers,invalid_email,285,286,1,0.4,Close (within 3%)
+customers,incorrect_pin,190,191,1,0.5,Close (within 3%)
+customers,misspelled_city,380,380,0,0.0,Exact match
+customers,inconsistent_capitalisation,570,561,-9,-1.6,Close (within 3%)
+customers,impossible_age,38,38,0,0.0,Exact match
+customers,mixed_date_format,380,383,3,0.8,Close (within 3%)
+customers,duplicate_customers,76,76,0,0.0,Exact match
+billing,incorrect_gst,1149,1150,1,0.1,Close (within 3%)
+billing,negative_invoice_amount,229,229,0,0.0,Exact match
+billing,future_dates,229,232,3,1.3,Close (within 3%)
+billing,duplicate_invoices,344,344,0,0.0,Exact match
+payments,broken_foreign_key,184,184,0,0.0,Exact match
+payments,duplicate_payments,276,276,0,0.0,Exact match
+subscriptions,null_foreign_key,41,41,0,0.0,Exact match
+subscriptions,invalid_category,102,102,0,0.0,Exact match
+usage_data,outlier_values,171,149,-22,-12.9,INVESTIGATE

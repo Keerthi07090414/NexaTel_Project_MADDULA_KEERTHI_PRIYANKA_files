@@ -1,0 +1,18 @@
+id,area,assumption
+A01,Snapshot,The snapshot date is 2026-03-31 (end of the latest usage month). Dates after it are 'future'; ages are measured to this year.
+A02,Dates,Raw dates are DD-MM-YYYY. A small set of acquisition dates arrive as YYYY/MM/DD; these are unambiguous (year first) and converted. Cleaned files store dates as YYYY-MM-DD.
+A03,Nulls,Blanks that follow a business rule (e.g. churn_date for active customers) are structural and are left as null.
+A04,Duplicates,"Duplicate rows are exact copies, so keeping the first occurrence loses no information."
+A05,Age,Customers are adults (18+). An age outside 18-120 is a recording error; the date of birth is trusted and the age recomputed from it.
+A06,Contact data,"Invalid phone, email and PIN values are set to null and flagged, not corrected. They are not needed for churn analysis."
+A07,Missing values,"Missing income, email and address stay blank. Any analysis using income must exclude blanks or state its fill rule."
+A08,Billing,"A future billing_date is a corrupted date. due_date is intact and always billing_date + 15 days, so the date is rebuilt from it."
+A09,Billing,"Negative invoice totals are sign errors, not credit notes: their absolute value equals base amount x 1.18."
+A10,Billing,"Where GST is wrong, total_amount_inr is trusted (it equals base x 1.18) and GST is rebuilt from it."
+A11,Payments,"Payments whose invoice does not exist (total value Rs.254,139) are quarantined and excluded from collection and revenue analysis."
+A12,Subscriptions,"An unknown status is derived from end_date, which is perfectly consistent with the status on all valid rows."
+A13,Subscriptions,Null plan_id is recovered from the customer's plan only when the customer has a single subscription; otherwise it stays null.
+A14,Usage,"Usage above 1,000 GB/month is treated as an error and nulled. Averages must skip nulls. Some inflated values below the cap may remain (see section 9)."
+A15,Constants,"plans.csv uses -1 for 'unlimited' voice minutes and SMS. This is a code, not a negative quantity, and is left unchanged."
+A16,Months,"Month columns (billing_period_month, usage_month, month) stay as MM-YYYY text. Parse them with format='%m-%Y' when needed."
+A17,Payments,Payments dated after the snapshot date are kept: they settle March invoices in April-May.

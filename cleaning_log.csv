@@ -1,0 +1,19 @@
+table,issue,action,rows_affected,rationale
+customers,duplicate customer rows,"dropped exact duplicates, kept first occurrence",76,every duplicated customer_id was an exact copy of another row
+customers,mixed date format (acquisition_date),parsed DD-MM-YYYY and YYYY/MM/DD into real dates,383,
+customers,misspelled / inconsistently capitalised city_name,replaced with the official name from cities.csv via city_id,940,"city_id was valid for every row (0 orphans), so the master name is reliable"
+customers,impossible age (outside 18-120),recomputed from date_of_birth,38,the rule reproduces 100.0% of the valid ages
+customers,invalid phone number,set to null and flagged (dq_* column),228,a malformed value cannot be repaired without guessing
+customers,invalid email,set to null and flagged (dq_* column),285,a malformed value cannot be repaired without guessing
+customers,invalid PIN code,set to null and flagged (dq_* column),190,a malformed value cannot be repaired without guessing
+customers,missing annual_income_inr,"left null, flagged (dq_income_missing)",950,imputing income would invent data about customers
+billing,duplicate invoices,"dropped exact duplicates, kept first occurrence",344,
+billing,future billing_date,rebuilt as due_date - 15 days,229,the rule holds on valid invoices; billing_period_month also agrees
+billing,negative total_amount_inr,converted to the positive amount,229,"for 100.0% of them, |total| equals base x 1.18 exactly, so only the sign is wrong"
+billing,incorrect GST amount,GST recomputed as total - base,1149,total_amount_inr already equals base x 1.18 on 100.0% of these rows
+payments,duplicate payments,"dropped exact duplicates, kept first occurrence",276,
+payments,invoice_id not in billing (broken FK),"moved to cleaned/payments_quarantine.csv, removed from payments",184,"no invoice to attach them to; they are kept aside, not deleted"
+subscriptions,invalid subscription_status (UNKNOWN_STATE),"derived from end_date (has end_date = Terminated, else Active)",102,the rule holds for 100.0% of valid rows
+subscriptions,null plan_id,recovered from customers.plan_id (single-subscription customers only),38,the two columns agree for 100.0% of single-subscription customers
+subscriptions,null plan_id that cannot be recovered safely,left null,3,"the customer has two subscriptions, so the right plan is ambiguous"
+usage_data,"data_gb_used above 1,000 GB/month",set to null in data_gb_used; original kept in data_gb_used_raw,149,physically implausible for one line; nulling avoids both deleting the customer's month and inventing a value
