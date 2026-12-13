@@ -1,0 +1,113 @@
+NexaTel Customer Churn Analytics - Power BI measures
+=====================================================
+How to add: in Report view choose Home > New measure, paste ONE measure at a time (the line starting with the measure name).
+Keep every measure in the table named in the heading of its group (right-click the measure > "Home table" to move it).
+Set the format in the Measure tools ribbon: % for rates, Whole number for counts, Currency (Rs.) for rupees.
+
+
+---- Group 1: customer flow (table: fact_monthly_segment) ----
+
+Customers at Start = SUM ( fact_monthly_segment[customers_start] )
+
+New Customers = SUM ( fact_monthly_segment[new_customers] )
+
+Customers Lost = SUM ( fact_monthly_segment[lost_customers] )
+
+Customers at End = SUM ( fact_monthly_segment[customers_end] )
+
+Churn Rate % = DIVIDE ( [Customers Lost], [Customers at Start] )
+
+Retention Rate % = DIVIDE ( [Customers at End] - [New Customers], [Customers at Start] )
+
+Churn Rate % (Latest Month) = CALCULATE ( [Churn Rate %], LASTDATE ( dim_month[month_start] ) )
+
+Retention Rate % (Latest Month) = CALCULATE ( [Retention Rate %], LASTDATE ( dim_month[month_start] ) )
+
+Churn Rate % (12 Months) =
+CALCULATE (
+    [Churn Rate %],
+    DATESINPERIOD ( dim_month[month_start], MAX ( dim_month[month_start] ), -12, MONTH )
+)
+
+Churn Target = 0.021
+
+
+---- Group 2: revenue (table: fact_monthly_segment) ----
+
+MRR =
+CALCULATE ( SUM ( fact_monthly_segment[mrr_inr] ), LASTDATE ( dim_month[month_start] ) )
+
+Average Subscriptions =
+CALCULATE (
+    ( SUM ( fact_monthly_segment[subscriptions_start] ) + SUM ( fact_monthly_segment[subscriptions_end] ) ) / 2,
+    LASTDATE ( dim_month[month_start] )
+)
+
+ARPU = DIVIDE ( [MRR], [Average Subscriptions] )
+
+Revenue Lost = SUM ( fact_monthly_segment[revenue_lost_inr] )
+
+Gross Margin = 0.6
+
+CLV =
+[ARPU] * [Gross Margin] * DIVIDE ( 1, [Churn Rate % (12 Months)] )
+
+
+---- Group 3: customers (table: dim_customer) ----
+
+Total Customers = COUNTROWS ( dim_customer )
+
+Active Customers = CALCULATE ( COUNTROWS ( dim_customer ), dim_customer[churned] = 0 )
+
+Churned Customers = CALCULATE ( COUNTROWS ( dim_customer ), dim_customer[churned] = 1 )
+
+Share of Customers Churned % = DIVIDE ( [Churned Customers], [Total Customers] )
+
+Avg Tenure (Active, Months) = CALCULATE ( AVERAGE ( dim_customer[tenure_months] ), dim_customer[churned] = 0 )
+
+High-Risk Customers =
+CALCULATE ( COUNTROWS ( dim_customer ), dim_customer[churned] = 0, dim_customer[risk_band] = "High" )
+
+Revenue at Risk =
+CALCULATE ( SUM ( dim_customer[monthly_charge_inr] ), dim_customer[churned] = 0, dim_customer[risk_band] = "High" )
+
+Active Customers by Charge Band = CALCULATE ( COUNTROWS ( dim_customer ), dim_customer[churned] = 0 )
+
+Avg Dropped Call % = AVERAGE ( dim_customer[avg_dropped_call_pct] ) / 100
+
+Avg Data GB = AVERAGE ( dim_customer[avg_data_gb] )
+
+
+---- Group 4: service (tables: fact_tickets, fact_complaints) ----
+
+FCR % = DIVIDE ( SUM ( fact_tickets[is_first_contact_resolved] ), COUNTROWS ( fact_tickets ) )
+
+Open Ticket % = 1 - DIVIDE ( SUM ( fact_tickets[is_resolved] ), COUNTROWS ( fact_tickets ) )
+
+Avg Resolution Hours =
+CALCULATE ( AVERAGE ( fact_tickets[resolution_hours] ), fact_tickets[is_resolved] = 1 )
+
+Complaints = COUNTROWS ( fact_complaints )
+
+Unresolved Complaint % = DIVIDE ( SUM ( fact_complaints[is_unresolved] ), [Complaints] )
+
+FCR Target = 0.78
+
+
+---- Group 5: campaigns (table: fact_campaigns) ----
+
+Customers Contacted = COUNTROWS ( fact_campaigns )
+
+Retained % = DIVIDE ( SUM ( fact_campaigns[is_retained] ), [Customers Contacted] )
+
+
+---- Values you should see when you finish (all filters cleared) ----
+Churn Rate % (Latest Month)      1.26%
+Retention Rate % (Latest Month)  98.74%
+Churn Rate % (12 Months)         0.67%
+MRR                              about Rs.1.50 crore (Rs.14,971,268)
+Revenue Lost (12 months slicer)  about Rs.8.64 lakh
+Revenue at Risk                  about Rs.7.3 lakh (High-Risk Customers = 1,272)
+FCR %                            40.4%
+Avg Resolution Hours             16.0
+Churned Customers                3,506 of 19,000 customers
