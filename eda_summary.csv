@@ -1,0 +1,11 @@
+chart,topic,headline finding
+1,Overall churn,"18.5% of customers have churned (3,506 of 19,000)"
+2,Billing cycle,Monthly 22.5% vs Annual 7.2%
+3,Tenure,74.9% churn in 0-3 months falling to 8.3% after 3 years
+4,Unresolved complaints,15.1% with none rising to 48.3% with 3 or more (timing caveat)
+5,Segment,Mass highest at 26.7%; Enterprise lowest at 11.9%
+6,States,Top 10 states hold 62% of churned customers; Maharashtra is largest
+7,City tier usage,Metro 36.2 GB vs Tier-3 18.7 GB a month
+8,ARPU,"Median Rs.499, mean Rs.950; skewed by high-value accounts"
+9,Network,Churn 14.3% (under 1% dropped calls) to 28.2% (5% or more)
+10,Retention campaigns,82.4% of contacted customers retained; accepted vs no response differs by 9 points
