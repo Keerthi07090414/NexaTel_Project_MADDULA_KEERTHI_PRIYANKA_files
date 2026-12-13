@@ -1,0 +1,11 @@
+#,KPI,Result,Target,Status
+1,Customer Churn Rate,1.26% (Mar 2026); 0.67% avg over 12 months,< 2.1% monthly,"Meets target, but rising"
+2,Customer Retention Rate,98.74% (Mar 2026); 91.8% over 12 months,mirror of churn,No target
+3,ARPU,Rs.878 per subscriber per month,-,No target
+4,Customer Lifetime Value,"Rs.78,276 (formula); Rs.31,596 (capped at 60 months)",Premium far above Mass,Meets expectation
+5,Revenue Lost to Churn,Rs.8.64 lakh a month lost over 12 months (5.8% of MRR),-,No target
+6,Monthly Recurring Revenue,Rs.1.50 crore,-,No target
+7,First Contact Resolution,40.4% (all tickets); 70.2% (resolved only),> 78%,Misses target
+8,Avg Resolution Time,16.0 hours (resolved tickets); 42% of tickets still open,< 24 h,"Meets target, excluding open tickets"
+9,Contract Renewal Rate,82.3% overall; 78.7% postpaid + fibre,> 88%,Misses target
+10,Avg Customer Tenure,87 months (7.3 years) for the active base,rising,"Rising, mostly mechanical"

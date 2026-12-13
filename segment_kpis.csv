@@ -1,0 +1,5 @@
+segment,live_subscriptions,mrr_inr,arpu_inr,churn_ttm_pct,lifetime_months,clv_formula_inr,clv_capped_inr,revenue_lost_ttm_inr,share_of_mrr
+Enterprise,1331,5023321.0,3755.75,0.44,229.33,516780.02,135207.14,110875.0,0.34
+Premium,7855,6641081.0,842.19,0.51,194.73,98398.4,30318.8,421568.0,0.44
+Value,5413,2527138.0,464.29,0.78,128.65,35839.33,16714.49,247948.0,0.17
+Mass,2366,779728.0,325.97,1.08,92.22,18037.19,11735.04,83669.0,0.05

@@ -1,0 +1,15 @@
+id,area,assumption
+B01,Data window,"The customer file contains no acquisitions after 1 March 2026 (only 4 new customers in March against about 113 a month before). Churn rates are unaffected, but net customer and MRR movement in March 2026 is understated."
+B02,Snapshot,The reporting date is 2026-03-31 (set in Phase 1). 'Latest month' means March 2026; 'trailing 12 months' (TTM) means April 2025 to March 2026.
+B03,Churn,"Churn is monthly: customers whose churn_date falls in the month, divided by customers at the start of that month (acquired before it and not yet churned). The lifetime share churned (18.5%) is context only and is not compared to the 2.1% monthly target."
+B04,Retention,Retention uses the brief's formula (End - New) / Start. It is calculated monthly and over the trailing 12 months.
+B05,Subscribers,A 'subscriber' is an active subscription (a customer can hold two). Subscriptions that start after the snapshot date (52 rows) are not yet live and are excluded from MRR and ARPU.
+B06,ARPU,ARPU = MRR at month end / average of subscribers at the start and end of the month.
+B07,Gross margin,"The brief gives no gross margin, so 60% is assumed and shown against alternatives in a sensitivity table."
+B08,CLV,"CLV uses the brief's formula with monthly churn, so lifetime = 1 / monthly churn. Because churn is low, that lifetime is very long, so a conservative CLV capped at 60 months is shown next to it. Churn per segment is the pooled trailing-12-month rate."
+B09,Revenue lost,A churned customer's ARPU is the total monthly charge of the subscriptions live on their churn date (their most recent subscription if none is recorded).
+B10,FCR,FCR follows the brief's formula: tickets resolved on first contact / all tickets. The resolved-tickets-only version is shown as a sensitivity.
+B11,Resolution time,"Average resolution time covers resolved tickets only (the only ones with a resolution time), so it flatters performance while many tickets remain open. The share of open tickets is reported beside it."
+B12,Renewal,A contract is 'due for renewal' when its end date has passed and an outcome is recorded. Renewed = Renewed + Auto-Renewed; not renewed = Not Renewed + Cancelled. Contracts marked Active or Pending have no recorded outcome and are excluded. Both variants are shown.
+B13,Tenure,Average tenure uses the tenure_months column on customers who are currently Active.
+B14,Cohorts,"A customer is retained at k months if they have no churn_date, or a churn_date later than acquisition_date + k months. Only customers old enough to be observed at k months are counted."
